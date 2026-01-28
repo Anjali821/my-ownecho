@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-calm-50: #f8f9fa;
+  --color-calm-100: #f1f3f5;
+  --color-calm-200: #e9ecef;
+  --color-calm-300: #dee2e6;
+  --color-calm-400: #ced4da;
+  --color-calm-500: #adb5bd;
+  --color-calm-600: #868e96;
+  --color-calm-700: #495057;
+  --color-calm-800: #343a40;
+  --color-calm-900: #212529;
+}
+
+@layer base {
+  body {
+    @apply bg-calm-50 text-calm-900;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    @apply box-border;
+  }
+}
+
+@layer utilities {
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ced4da;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #adb5bd;
+}
